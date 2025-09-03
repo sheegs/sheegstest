@@ -4,7 +4,7 @@
 ## Authors
 1) Name, netid, [GitHub profile name]
 2) Name, netid, [GitHub profile name]
-3) Name, netid, [GitHub profile name]
+3) Austin Zou, tcw4yj, [tcw4yj]
 
 ## To Run
 
@@ -26,7 +26,7 @@ List the primary contributions of each author. It is recommended to update this 
 * as a bulleted list
 * each line starts with an asterisk and a space
 
-### [Author 3 - replace this with their name]
+### [Austin Zou]
 
 * Author 3 contributions
 * as a bulleted list
