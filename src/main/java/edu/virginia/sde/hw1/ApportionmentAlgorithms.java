@@ -30,17 +30,26 @@ public class ApportionmentAlgorithms {
         return hamiltonAlg(states, population, 435);
     }
     public int huntingtonHillAlg(ArrayList<State> states, int population, int representatives) {
+        int reps_left = representatives - states.size();
         for (State state: states) {
             state.incrementReps();
+            state.changePriority(calculatePriority(state, reps_left));
         }
-        int reps_left = representatives - states.size();
         PriorityQueue<State> states_priority = new PriorityQueue<>();
         states_priority.addAll(states);
-
+        while (reps_left > 0) {
+            State cur_state = states_priority.poll();
+            cur_state.incrementReps();
+            reps_left--;
+            cur_state.changePriority(calculatePriority(cur_state, reps_left));
+            states_priority.add(cur_state);
+        }
+    }
     }
     public int huntingtonHillAlg(ArrayList<State> states, int population) {
         return huntingtonHillAlg(states, population, 435);
     }
     public double calculatePriority(State state, int representatives_left) {
-
+        double prio;
+        prio = (double) state.getPopulation() / (double) Math.sqrt(representatives_left*(representatives_left+1));
     }
