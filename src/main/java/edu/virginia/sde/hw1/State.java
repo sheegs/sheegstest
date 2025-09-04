@@ -1,6 +1,8 @@
 package edu.virginia.sde.hw1;
 
-public class State {
+import java.util.Comparator;
+
+public class State implements Comparator<State> {
     public String name;
     public int population;
     public int representative;
@@ -31,5 +33,17 @@ public class State {
     }
     public int getReps() {
         return representative;
+    }
+
+    @Override
+    public int compare(State o1, State o2) {
+        if (o1.representative > o2.representative) return 1;
+        if (o1.representative < o2.representative) return -1;
+        return 0;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return false;
     }
 }
