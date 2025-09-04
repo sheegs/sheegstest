@@ -32,7 +32,7 @@ public class ApportionmentAlgorithms {
         return hamiltonAlg(states, population, 435);
     }
 
-    public int huntingtonHillAlg(ArrayList<State> states, int population, int representatives) {
+    public static int huntingtonHillAlg(ArrayList<State> states, int population, int representatives) {
         int reps_left = representatives - states.size();
         for (State state : states) {
             state.incrementReps();
@@ -50,11 +50,11 @@ public class ApportionmentAlgorithms {
         return 0;
     }
 
-    public int huntingtonHillAlg(ArrayList<State> states, int population) {
+    public static int huntingtonHillAlg(ArrayList<State> states, int population) {
         return huntingtonHillAlg(states, population, 435);
     }
 
-    public double calculatePriority(State state, int representatives_left) {
+    public static double calculatePriority(State state, int representatives_left) {
         double prio;
         prio = (double) state.getPopulation() / (double) Math.sqrt(representatives_left * (representatives_left + 1));
         return prio;
