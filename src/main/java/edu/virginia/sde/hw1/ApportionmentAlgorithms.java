@@ -1,7 +1,6 @@
 package edu.virginia.sde.hw1;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.PriorityQueue;
 
 public class ApportionmentAlgorithms {
@@ -15,7 +14,7 @@ public class ApportionmentAlgorithms {
             remainder = state.getPopulation()/avg_rep;
             reps = (int) remainder;
             remainder = remainder - (float) reps;
-            state.changeRemainder(remainder);
+            state.changePriority(remainder);
             states_remainder.add(state);
             state.changeReps(reps);
             total_rep += reps;
