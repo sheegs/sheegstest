@@ -10,8 +10,8 @@ public class ApportionmentAlgorithms {
         int total_rep = 0;
         int reps;
         double remainder;
-        for (State state: states) {
-            remainder = state.getPopulation()/avg_rep;
+        for (State state : states) {
+            remainder = state.getPopulation() / avg_rep;
             reps = (int) remainder;
             remainder = remainder - (double) reps;
             state.changePriority(remainder);
@@ -26,12 +26,14 @@ public class ApportionmentAlgorithms {
         }
         return 0;
     }
+
     public int hamiltonAlg(ArrayList<State> states, int population) {
         return hamiltonAlg(states, population, 435);
     }
+
     public int huntingtonHillAlg(ArrayList<State> states, int population, int representatives) {
         int reps_left = representatives - states.size();
-        for (State state: states) {
+        for (State state : states) {
             state.incrementReps();
             state.changePriority(calculatePriority(state, reps_left));
         }
@@ -44,12 +46,16 @@ public class ApportionmentAlgorithms {
             cur_state.changePriority(calculatePriority(cur_state, reps_left));
             states_priority.add(cur_state);
         }
+        return 0;
     }
-    }
+
     public int huntingtonHillAlg(ArrayList<State> states, int population) {
         return huntingtonHillAlg(states, population, 435);
     }
+
     public double calculatePriority(State state, int representatives_left) {
         double prio;
-        prio = (double) state.getPopulation() / (double) Math.sqrt(representatives_left*(representatives_left+1));
+        prio = (double) state.getPopulation() / (double) Math.sqrt(representatives_left * (representatives_left + 1));
+        return prio;
     }
+}
