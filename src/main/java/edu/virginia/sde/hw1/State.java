@@ -19,4 +19,7 @@ public class State {
         output = this.name + " - " + this.representative;
         return output;
     }
+    public void changeReps(int reps) {
+        this.representative = reps;
+    }
 }
