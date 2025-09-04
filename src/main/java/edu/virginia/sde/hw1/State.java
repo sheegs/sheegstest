@@ -6,7 +6,7 @@ public class State implements Comparator<State> {
     public String name;
     public int population;
     public int representative;
-    public float remainder;
+    public double priority;
     public State(String name, int population, int representative) {
         this.name = name;
         this.population = population;
@@ -25,8 +25,11 @@ public class State implements Comparator<State> {
     public void changeReps(int reps) {
         this.representative = reps;
     }
-    public void changeRemainder(float remainder) {
-        this.remainder = remainder;
+    public void incrementReps() {
+        this.representative++;
+    }
+    public void changePriority(double prio) {
+        this.priority = prio;
     }
     public int getPopulation() {
         return population;
@@ -37,9 +40,7 @@ public class State implements Comparator<State> {
 
     @Override
     public int compare(State o1, State o2) {
-        if (o1.representative > o2.representative) return 1;
-        if (o1.representative < o2.representative) return -1;
-        return 0;
+        return Double.compare(o1.priority, o2.priority);
     }
 
     @Override
