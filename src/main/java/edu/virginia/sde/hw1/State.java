@@ -4,7 +4,7 @@ public class State {
     public String name;
     public int population;
     public int representative;
-    public int remainder;
+    public float remainder;
     public State(String name, int population, int representative) {
         this.name = name;
         this.population = population;
@@ -23,7 +23,13 @@ public class State {
     public void changeReps(int reps) {
         this.representative = reps;
     }
-    public void changeRemainder(int remainder) {
+    public void changeRemainder(float remainder) {
         this.remainder = remainder;
+    }
+    public int getPopulation() {
+        return population;
+    }
+    public int getReps() {
+        return representative;
     }
 }
