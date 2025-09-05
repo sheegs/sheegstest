@@ -16,11 +16,30 @@ public class Main {
         else if (args.length == 1) {
             String filename = args[0];
         } else if (args.length == 2) {
-            String filename = args[0];
-            String numRepresentatives = args[1];
+            try {
+                int numRepresentatives = Integer.parseInt(args[1]);
+                if (numRepresentatives <= 0) {
+                    System.err.println("Error: You provided zero or a negative value for the number of representatives.");
+                    System.err.println("The number of representatives must be positive.");
+                    System.exit(1);
+                }
+            } catch (NumberFormatException e) {
+                System.err.println("Error: You provided an invalid number format for representatives.");
+                System.exit(1);
+            }
         } else if  (args.length == 3) {
             String filename = args[0];
-            String numRepresentatives = args[1];
+            try {
+                int numRepresentatives = Integer.parseInt(args[1]);
+                if (numRepresentatives <= 0) {
+                    System.err.println("Error: You provided zero or a negative value for the number of representatives.");
+                    System.err.println("The number of representatives must be positive.");
+                    System.exit(1);
+                }
+            } catch (NumberFormatException e) {
+                System.err.println("Error: You provided an invalid number format for representatives.");
+                System.exit(1);
+            }
             String isHamilton = args[2];
         } else {
             System.err.println("Error: You have inserted too many arguments. Please insert up to three arguments.");
