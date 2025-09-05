@@ -7,7 +7,8 @@ import static edu.virginia.sde.hw1.ApportionmentAlgorithms.*;
 
 public class Main {
     public static void main(String[] args) {
-        String filename = "data.csv";
+        String filename = "statePopulations.csv";
+        System.out.println(System.getProperty("user.dir"));
         ArrayList<State> states = readCSV(filename);
         huntingtonHillAlg(states);
         AlphabeticalComparator comparator = new AlphabeticalComparator();

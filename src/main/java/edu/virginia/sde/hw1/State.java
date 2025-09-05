@@ -48,8 +48,8 @@ public class State implements Comparable<State> {
 
     @Override
     public int compareTo(State o) {
-        if (this.population > o.population) return -1;
-        if (this.population < o.population) return 1;
+        if (this.priority > o.priority) return -1;
+        if (this.priority < o.priority) return 1;
         return 0;
     }
 
