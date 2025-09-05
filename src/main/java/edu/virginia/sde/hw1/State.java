@@ -56,4 +56,9 @@ public class State implements Comparable<State> {
     public String getName() {
         return name;
     }
+
+    public void clear() {
+        this.representative = 0;
+        this.priority = 0;
+    }
 }
