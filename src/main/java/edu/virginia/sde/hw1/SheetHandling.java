@@ -23,7 +23,7 @@ public class SheetHandling {
                     headings[i] = headings[i].trim();
                     headings[i] = headings[i].toLowerCase();
                     if (headings[i].equals("population")) population_headings = i;
-                    if (headings[i].equals("state name")) name_headings = i;
+                    if (headings[i].equals("state")) name_headings = i;
                 }
                 if (population_headings == -1 || name_headings == -1) {
                     throw new RuntimeException();
