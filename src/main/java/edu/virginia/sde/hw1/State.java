@@ -1,7 +1,5 @@
 package edu.virginia.sde.hw1;
 
-import java.util.Comparator;
-
 public class State implements Comparable<State> {
     public String name;
     public int population;
@@ -22,13 +20,19 @@ public class State implements Comparable<State> {
         output = this.name + " - " + this.representative;
         return output;
     }
-    public void changeReps(int reps) {
+    public void setReps(int reps) {
         this.representative = reps;
+    }
+    public void setPopulation(int population) {
+        this.population = population;
+    }
+    public void setRepresentative(int representative) {
+        this.representative = representative;
     }
     public void incrementReps() {
         this.representative++;
     }
-    public void changePriority(double prio) {
+    public void setPriority(double prio) {
         this.priority = prio;
     }
     public int getPopulation() {
@@ -44,8 +48,8 @@ public class State implements Comparable<State> {
 
     @Override
     public int compareTo(State o) {
-        if (this.population < o.population) return -1;
-        if (this.population > o.population) return 1;
+        if (this.population > o.population) return -1;
+        if (this.population < o.population) return 1;
         return 0;
     }
 }

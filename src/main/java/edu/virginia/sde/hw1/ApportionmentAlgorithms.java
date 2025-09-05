@@ -14,9 +14,9 @@ public class ApportionmentAlgorithms {
             remainder = state.getPopulation() / avg_rep;
             reps = (int) remainder;
             remainder = remainder - (double) reps;
-            state.changePriority(remainder);
+            state.setPriority(remainder);
             states_remainder.add(state);
-            state.changeReps(reps);
+            state.setReps(reps);
             total_rep += reps;
         }
         states_remainder.addAll(states);
@@ -32,11 +32,11 @@ public class ApportionmentAlgorithms {
         return hamiltonAlg(states, population, 435);
     }
 
-    public static int huntingtonHillAlg(ArrayList<State> states, int population, int representatives) {
+    public static int huntingtonHillAlg(ArrayList<State> states, int representatives) {
         int reps_left = representatives - states.size();
         for (State state : states) {
             state.incrementReps();
-            state.changePriority(calculatePriority(state, reps_left));
+            state.setPriority(calculatePriority(state));
         }
         PriorityQueue<State> states_priority = new PriorityQueue<>();
         states_priority.addAll(states);
@@ -44,19 +44,27 @@ public class ApportionmentAlgorithms {
             State cur_state = states_priority.poll();
             cur_state.incrementReps();
             reps_left--;
-            cur_state.changePriority(calculatePriority(cur_state, reps_left));
+            cur_state.setPriority(calculatePriority(cur_state));
             states_priority.add(cur_state);
         }
         return 0;
     }
 
-    public static int huntingtonHillAlg(ArrayList<State> states, int population) {
-        return huntingtonHillAlg(states, population, 435);
+    public static int huntingtonHillAlg(ArrayList<State> states) {
+        return huntingtonHillAlg(states, 435);
     }
 
-    public static double calculatePriority(State state, int representatives_left) {
+    public static double calculatePriority(State state) {
         double prio;
-        prio = (double) state.getPopulation() / (double) Math.sqrt(representatives_left * (representatives_left + 1));
+        prio = (double) state.getPopulation() / Math.sqrt(state.getReps() * (state.getReps() + 1));
         return prio;
     }
+//    public static void main(String[]args){
+//        ArrayList<State> states = new ArrayList<>();
+//        State Virginia = new State("Virginia", 100000);
+//        State Texas = new State("Texas", 10000);
+//        states.add(Virginia);
+//        states.add(Texas);
+//        huntingtonHillAlg(states, 43);
+//    }
 }
