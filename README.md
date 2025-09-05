@@ -31,6 +31,7 @@ List the primary contributions of each author. It is recommended to update this 
 * Author 3 contributions
 * as a bulleted list
 * each line starts with an asterisk and a space
+* created State Class, implemented apportionment algorithms, preliminary testing, and a basic CSV reader
 
 ## Issues
 
