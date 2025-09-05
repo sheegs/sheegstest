@@ -62,11 +62,23 @@ public class Main {
         System.out.println("This is the number of representatives: " + numRepresentatives);
         System.out.println("Is Hamilton: " + isHamilton);
 
-        ArrayList<State> states = readCSV(filename);
+        ArrayList<State> states = new ArrayList<>();
 
+        if (filename.toLowerCase().endsWith(".csv")) {
+            states = SheetHandling.readCSV(filename);
+        } else if (filename.toLowerCase().endsWith(".xlsx")) {
+            states = SheetHandling.readXLSX(filename);
+        } else {
+            throw new IllegalArgumentException("Unsupported file type: " + filename);
+        }
 
         System.out.println("The following are the states with their populations.");
         System.out.println(states);
+
+
+
+
+        // TO DO: Use the isHamilton Boolean determine when to use which algorithm.
         System.out.println("The following are states applied via the Huntingon Hill Algorithm.");
         huntingtonHillAlg(states);
         AlphabeticalComparator comparator = new AlphabeticalComparator();

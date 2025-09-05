@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class SheetHandling {
-    // TO DO: import Apache POI library for handling Excel (.xlsx) files, create method to handle XLSX files inputs
     public static ArrayList<State> readCSV(String filename) {
         // reads a CSV file and returns an ArrayList of states
         String delimiter = ",";
