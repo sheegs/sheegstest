@@ -52,4 +52,8 @@ public class State implements Comparable<State> {
         if (this.population < o.population) return 1;
         return 0;
     }
+
+    public String getName() {
+        return name;
+    }
 }
