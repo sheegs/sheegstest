@@ -8,6 +8,25 @@ import static edu.virginia.sde.hw1.ApportionmentAlgorithms.*;
 public class Main {
     // TO DO: take in command line arguments for number of representatives, filename, Hamilton, etc.
     public static void main(String[] args) {
+        if (args.length == 0) {
+            System.err.println("Error: You have provided no input file. Please provide one according to the following rule.");
+            System.err.println("Usage: java -jar Apportionment.jar <filename> [numReps] [--hamilton]");
+            System.exit(1);
+        }
+        else if (args.length == 1) {
+            String filename = args[0];
+        } else if (args.length == 2) {
+            String filename = args[0];
+            String numRepresentatives = args[1];
+        } else if  (args.length == 3) {
+            String filename = args[0];
+            String numRepresentatives = args[1];
+            String isHamilton = args[2];
+        } else {
+            System.err.println("Error: You have inserted too many arguments. Please insert up to three arguments.");
+            System.exit(1);
+        }
+
         System.out.println("Does this work");
         // Initial testing to see if all the programs work together
         String filename = "statePopulations.csv";
