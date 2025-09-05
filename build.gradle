@@ -1,9 +1,10 @@
 plugins {
     id 'java'
+    id 'application'
 }
 
 group = 'edu.virginia.sde.hw1'
-version = 1.0
+version = '1.0'
 
 repositories {
     mavenCentral()
@@ -16,4 +17,19 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+application {
+    // Gradle 8 requires .set()
+    mainClass.set("edu.virginia.sde.hw1.Main")
+}
+
+jar {
+    archiveBaseName.set("Apportionment")
+    archiveVersion.set("") // removes the -1.0-SNAPSHOT suffix
+    manifest {
+        attributes(
+                "Main-Class": "edu.virginia.sde.hw1.Main"
+        )
+    }
 }

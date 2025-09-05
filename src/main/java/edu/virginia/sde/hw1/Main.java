@@ -6,14 +6,12 @@ import static edu.virginia.sde.hw1.SheetHandling.*;
 import static edu.virginia.sde.hw1.ApportionmentAlgorithms.*;
 
 public class Main {
-    // TO DO: take in command line arguments for number of representatives, filename, Hamilton, etc.
     public static void main(String[] args) {
         System.out.println(System.getProperty("user.dir"));
 
-        String filename;
-        int numRepresentatives;
-        boolean isHamilton;
-
+        String filename = null;
+        int numRepresentatives = 435;
+        boolean isHamilton = false;
 
         if (args.length == 0) {
             System.err.println("Error: You have provided no input file. Please provide one according to the following rule.");
@@ -59,6 +57,10 @@ public class Main {
             System.err.println("Error: You have inserted too many arguments. Please insert up to three arguments.");
             System.exit(1);
         }
+
+        System.out.println("This is the filename: " + filename);
+        System.out.println("This is the number of representatives: " + numRepresentatives);
+        System.out.println("Is Hamilton: " + isHamilton);
 
         ArrayList<State> states = readCSV(filename);
 
