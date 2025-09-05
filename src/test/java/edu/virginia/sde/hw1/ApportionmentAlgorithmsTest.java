@@ -28,13 +28,13 @@ class ApportionmentAlgorithmsTest {
     }
     @Test
     void hamiltonAlg() {
-        ApportionmentAlgorithms.hamiltonAlg(states, 110000, 43);
+        ApportionmentAlgorithms.hamiltonAlg(states, 43);
         assertEquals(40, Virginia.getReps(), "Incorrect representative count");
     }
 
     @Test
     void testHamiltonAlg() {
-        ApportionmentAlgorithms.hamiltonAlg(states, 110000);
+        ApportionmentAlgorithms.hamiltonAlg(states);
         assertEquals(396, Virginia.getReps(), "Incorrect representative count");
     }
 

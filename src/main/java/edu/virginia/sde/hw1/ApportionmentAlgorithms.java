@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.PriorityQueue;
 
 public class ApportionmentAlgorithms {
-    public static int hamiltonAlg(ArrayList<State> states, int population, int representatives) {
+    public static int hamiltonAlg(ArrayList<State> states, int representatives) {
+        int population = 0;
+        for (State state : states) {
+            population += state.getPopulation();
+        }
         double avg_rep = (double) population / (double) representatives;
         PriorityQueue<State> states_remainder = new PriorityQueue<>();
         int total_rep = 0;
@@ -15,7 +19,6 @@ public class ApportionmentAlgorithms {
             reps = (int) remainder;
             remainder = remainder - (double) reps;
             state.setPriority(remainder);
-            states_remainder.add(state);
             state.setReps(reps);
             total_rep += reps;
         }
@@ -28,8 +31,8 @@ public class ApportionmentAlgorithms {
         return 0;
     }
 
-    public static int hamiltonAlg(ArrayList<State> states, int population) {
-        return hamiltonAlg(states, population, 435);
+    public static int hamiltonAlg(ArrayList<State> states) {
+        return hamiltonAlg(states, 435);
     }
 
     public static int huntingtonHillAlg(ArrayList<State> states, int representatives) {
