@@ -40,6 +40,13 @@ public class Main {
                 System.err.println("Error: You provided an invalid number format for representatives.");
                 System.exit(1);
             }
+            if (args[2].equals("--hamilton")) {
+                boolean isHamilton = true;
+            } else {
+                System.err.println("Error: You provided an invalid format for if you're using the Hamilton algorithm.");
+                System.err.println("The format must be as follows: --hamilton");
+                System.exit(1);
+            }
             String isHamilton = args[2];
         } else {
             System.err.println("Error: You have inserted too many arguments. Please insert up to three arguments.");
