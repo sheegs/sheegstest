@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ApportionmentAlgorithmsTest {
+    // TO DO: set up better tests. perform calculations by hand to get values to test algorithms
+    // make more tests for edge cases
     static ArrayList<State> states = new ArrayList<>();
     static State Virginia = new State("Virginia", 100000);
     static State Texas = new State("Texas", 10000);

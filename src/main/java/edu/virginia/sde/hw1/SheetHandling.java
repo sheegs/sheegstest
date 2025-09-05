@@ -6,7 +6,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class SheetHandling {
+    // TO DO: import Apache POI library for handling Excel (.xlsx) files, create method to handle XLSX files inputs
     public static ArrayList<State> readCSV(String filename) {
+        // reads a CSV file and returns an ArrayList of states
         String delimiter = ",";
         String line = "";
         ArrayList<State> states = new ArrayList<>();
@@ -19,6 +21,8 @@ public class SheetHandling {
                 }
                 int population_headings = -1;
                 int name_headings = -1;
+                // this assumes that the names of the columns are "population" and "state"
+                // that might not be correct
                 for (int i = 0; i < headings.length; i++) {
                     headings[i] = headings[i].trim();
                     headings[i] = headings[i].toLowerCase();
@@ -31,10 +35,12 @@ public class SheetHandling {
                 while ((line = file_reader.readLine()) != null) {
                     String[] row = line.split(delimiter);
                     try {
+                        // adds each state as a State object with its name and population
                         int population = Integer.parseInt(row[population_headings]);
                         String name = row[name_headings];
                         State state = new State(name, population);
                         states.add(state);
+                        // to do: update print statements when lines are skipped, specify for each exception
                     } catch (NumberFormatException e) {
                         System.out.println("Bad Number");
                     } catch (ArrayIndexOutOfBoundsException e) {
@@ -44,7 +50,7 @@ public class SheetHandling {
                     }
                 }
             }
-
+// for custom error statements, not yet implemented, to do: throw our own exceptions, catch different types of exceptions
         } catch (IOException e) {
             e.printStackTrace();
         } catch (NumberFormatException e){
@@ -54,8 +60,8 @@ public class SheetHandling {
         };
         return states;
     }
-    public static ArrayList<State> compileData(int pop, int state) throws RuntimeException {
-        ArrayList<State> states = new ArrayList<>();
-        return states;
-    }
+//    public static ArrayList<State> compileData(int pop, int state) throws RuntimeException {
+//        ArrayList<State> states = new ArrayList<>();
+//        return states;
+//    }
 }
