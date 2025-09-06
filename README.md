@@ -2,7 +2,7 @@
 # Homework 1 - Responding to Change
 
 ## Authors
-1) Name, netid, [GitHub profile name]
+1) Samuel Park, jjr2jw, sheegs
 2) Name, netid, [GitHub profile name]
 3) Austin Zou, tcw4yj, tcw4yj
 
